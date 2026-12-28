@@ -13,11 +13,11 @@ function getPluralNoun(num) {
             break;
 
         case 2:
-            str = num > 1 ? forms[1] : forms[0];
+            str = Math.abs(num) > 1 ? forms[1] : forms[0];
             break;
 
         default:
-            str = forms[getNounPluralForm(num)];
+            str = forms[getNounPluralForm(Math.abs(num))];
             break;
     }
 
@@ -26,7 +26,7 @@ function getPluralNoun(num) {
 
 function getPluralVerb(num) {
     var forms = slice.call(arguments, 1);
-    var str = forms[getVerbPluralForm(num)];
+    var str = forms[getVerbPluralForm(Math.abs(num))];
 
     return str.replace(/%d/g, num);
 }
