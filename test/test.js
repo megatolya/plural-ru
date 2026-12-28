@@ -11,6 +11,19 @@ describe('plural-ru', function() {
         assert.equal('0 файлов', plural(0, one, several, many));
     });
 
+    it('Uses the magnitude for negative counts and keeps the sign in templates', function() {
+        const one = '%d файл';
+        const several = '%d файла';
+        const many = '%d файлов';
+
+        assert.equal('-1 файл', plural(-1, one, several, many));
+        assert.equal('-2 файла', plural.noun(-2, one, several, many));
+        assert.equal('-11 файлов', plural(-11, one, several, many));
+        assert.equal('-21 файл', plural(-21, one, several, many));
+        assert.equal('Скачать файлы', plural(-2, 'Скачать файл', 'Скачать файлы'));
+        assert.equal('Нашлись -2', plural.verb(-2, 'Нашлась %d', 'Нашлись %d', 'Нашлось %d'));
+    });
+
     it('Several or one', function() {
         const one = 'Скачать файл';
         const many = 'Скачать файлы';
